@@ -11,7 +11,28 @@
 * `libX11`
 * `libXft`
 * `libXinerama`
+* `fontconfig`
+* `freetype` (`/usr/include/freetype2`)
 * `picom` **v12+** (проверено на **v13** — нужен для анимаций, скругления углов и размытия)
+
+### Для LFS / BLFS (и White Cat Linux)
+
+**Для сборки (`make`):**
+* Базовый LFS: `gcc`, `make`
+* Библиотеки и заголовки X11 (BLFS): `xorgproto`, `libX11`, `libXft`, `libXinerama`, `fontconfig`, `freetype`
+* Если Xorg установлен в `/usr`, а не в `/usr/X11R6`, проверьте пути `X11INC` и `X11LIB` в `config.mk` (или создайте симлинк, либо задайте `/usr/include` и `/usr/lib`).
+
+**Для запуска и хоткеев из `config.h`:**
+* X-сервер и запуск: `xorg-server`, `xinit` (`startx`)
+* Композитор: `picom` **v12+** (для `picom/picom.conf`)
+* Шрифт: `JetBrainsMono Nerd Font`
+* Терминал и лаунчеры: `st`, `rofi`, `dmenu`
+* Медиа-клавиши (опционально): `playerctl`
+* В WCL / при наличии Nix можно доставить рантайм-утилиты одной командой:
+
+```sh
+ni picom st rofi dmenu playerctl
+```
 
 ---
 
