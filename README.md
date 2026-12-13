@@ -11,6 +11,7 @@
 * `libX11`
 * `libXft`
 * `libXinerama`
+* `picom` **v12+** (проверено на **v13** — нужен для анимаций, скругления углов и размытия)
 
 ---
 
@@ -81,6 +82,26 @@ sudo make clean install
 
 ```sh
 sudo make clean install
+```
+
+---
+
+## Установка picom (анимации, тени, скругления)
+
+В каталоге `picom/` лежит готовый конфиг `picom.conf` (GLX, `animations`, `corner-radius = 14`, `dual_kawase` blur, правила под `picom` v13):
+
+1. Скопируйте конфиг в `~/.config/picom/picom.conf`:
+
+```sh
+mkdir -p ~/.config/picom
+cp picom/picom.conf ~/.config/picom/picom.conf
+```
+
+2. Добавьте запуск `picom` в `~/.xinitrc` перед `exec dwm`:
+
+```sh
+picom --config "$HOME/.config/picom/picom.conf" &
+exec dwm
 ```
 
 ---
