@@ -25,6 +25,7 @@
 **Для запуска и хоткеев из `config.h`:**
 * X-сервер и запуск: `xorg-server`, `xinit` (`startx`)
 * Композитор: `picom` **v12+** (для `picom/picom.conf`)
+* Демон уведомлений: `xfce4-notifyd` (нужен, чтобы Electron-приложения вроде Antigravity и Codex не зависали на 60 сек при отправке D-Bus уведомлений)
 * Шрифт: `JetBrainsMono Nerd Font`
 * Терминал и лаунчеры: `st`, `rofi`, `dmenu`
 * Медиа-клавиши (опционально): `playerctl`
@@ -58,6 +59,7 @@ sudo make clean install
 2. Для запуска через `startx` добавьте в конец файла `~/.xinitrc`:
 
 ```sh
+[ -x /usr/lib/xfce4/notifyd/xfce4-notifyd ] && /usr/lib/xfce4/notifyd/xfce4-notifyd >/dev/null 2>&1 &
 exec dwm
 ```
 
