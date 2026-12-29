@@ -62,17 +62,17 @@ static const Layout layouts[] = {
 static char dmenumon[2] = "0";
 static const char *dmenucmd[]  = { "rofi", "-show", "drun", NULL };
 static const char *dmenubarcmd[] = { "dmenu_run", "-i", "-m", dmenumon, "-fn", dmenufont, "-nb", col_bg, "-nf", col_fg_norm, "-sb", col_bg_sel, "-sf", col_fg_sel, NULL };
-static const char *termcmd[]   = { "alacritty", NULL };
+static const char *termcmd[]   = { "st", NULL };
 static const char *browsercmd[]= { "firefox", NULL };
 static const char *tgcmd[]     = { "Telegram", NULL };
 static const char *thronecmd[] = { "Throne", NULL };
 static const char *ymcmd[]     = { "yandex-music", NULL };
-static const char *volup[]     = { "/home/zhenya/bin/volume", "--up", NULL };
-static const char *voldown[]   = { "/home/zhenya/bin/volume", "--down", NULL };
-static const char *volmute[]   = { "/home/zhenya/bin/volume", "--toggle", NULL };
-static const char *mplay[]     = { "playerctl", "play-pause", NULL };
-static const char *mnext[]     = { "playerctl", "next", NULL };
-static const char *mprev[]     = { "playerctl", "previous", NULL };
+static const char *volup[]     = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+", NULL };
+static const char *voldown[]   = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-", NULL };
+static const char *volmute[]   = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
+static const char *mplay[]     = { "/home/zhenya/.local/bin/dwm-media", "PlayPause", NULL };
+static const char *mnext[]     = { "/home/zhenya/.local/bin/dwm-media", "Next", NULL };
+static const char *mprev[]     = { "/home/zhenya/.local/bin/dwm-media", "Previous", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
@@ -83,7 +83,9 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_t,      spawn,          {.v = tgcmd } },
 	{ MODKEY|ShiftMask,             XK_v,      spawn,          {.v = thronecmd } },
 	{ MODKEY|ShiftMask,             XK_m,      spawn,          {.v = ymcmd } },
-	{ MODKEY|ShiftMask,             XK_s,      spawn,          SHCMD("scrot -s - | xclip -selection clipboard -target image/png") },
+	{ MODKEY|ShiftMask,             XK_s,      spawn,          SHCMD("wcl-shot") },
+    { 0,                            XK_Print,  spawn,          SHCMD("wcl-shot area") },
+    { ShiftMask,                    XK_Print,  spawn,          SHCMD("wcl-shot pretty") },
 
 	/* Volume wheel & Bluetooth headphone media keys */
 	{ 0, XF86XK_AudioRaiseVolume,              spawn,          {.v = volup } },

@@ -1035,12 +1035,30 @@ keypress(XEvent *e)
 			keys[i].func(&(keys[i].arg));
 }
 
+static int
+forcekillclient(Client *c)
+{
+	XClassHint ch = { NULL, NULL };
+	int match = 0;
+
+	if (XGetClassHint(dpy, c->win, &ch)) {
+		if ((ch.res_name && !strcmp(ch.res_name, "ru.quattrocloud.vpnapp")) ||
+		    (ch.res_class && !strcmp(ch.res_class, "Ru.quattrocloud.vpnapp")))
+			match = 1;
+		if (ch.res_name)
+			XFree(ch.res_name);
+		if (ch.res_class)
+			XFree(ch.res_class);
+	}
+	return match;
+}
+
 void
 killclient(const Arg *arg)
 {
 	if (!selmon->sel)
 		return;
-	if (!sendevent(selmon->sel, wmatom[WMDelete])) {
+	if (forcekillclient(selmon->sel) || !sendevent(selmon->sel, wmatom[WMDelete])) {
 		XGrabServer(dpy);
 		XSetErrorHandler(xerrordummy);
 		XSetCloseDownMode(dpy, DestroyAll);
